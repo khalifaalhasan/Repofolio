@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --bg:        #0E0E10;
+  --surface:   #131316;
+  --surface-2: #1A1A1F;
+  --border:    rgba(255, 255, 255, 0.07);
+  --border-2:  rgba(255, 255, 255, 0.12);
+  --text:      #F2F2F7;
+  --text-2:    #8B8B9A;
+  --text-3:    #55555F;
+  --accent:    #FFFFFF;
+  --accent-h:  #F0F0F0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2A2A32; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3A3A44; }
+
+::selection { background: rgba(94, 106, 210, 0.25); color: #fff; }
+
+/* ─── Subtle grid lines (Linear-style) ─────────────── */
+.grid-lines {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ─── Accent text (monochrome) ──────────────────────── */
+.accent-text {
+  color: #FFFFFF;
+}
+
+/* ─── Terminal blink ────────────────────────────────── */
+@keyframes blink {
+  0%, 50%  { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ─── Docs prose ────────────────────────────────────── */
+.prose-docs h2 {
+  @apply text-2xl font-bold text-white mt-12 mb-4 pb-3 border-b;
+  border-color: var(--border);
+}
+.prose-docs h3 { @apply text-lg font-semibold mt-8 mb-3; color: var(--accent); }
+.prose-docs p  { @apply leading-7 mb-4; color: var(--text-2); }
+.prose-docs ul { @apply list-disc list-inside space-y-2 mb-4; color: var(--text-2); }
+.prose-docs code {
+  background: var(--surface-2);
+  color: #9B87F5;
+  @apply px-1.5 py-0.5 rounded text-sm font-mono;
+}
+.prose-docs pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  @apply rounded-xl p-4 overflow-x-auto mb-6;
+}
+.prose-docs pre code { background: transparent; color: var(--text-2); @apply p-0; }
+.prose-docs strong { @apply text-white font-semibold; }
+.prose-docs a { color: var(--accent); @apply hover:underline underline-offset-2; }
